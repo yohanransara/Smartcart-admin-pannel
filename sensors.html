@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensor Comparison Table</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            max-width: 1400px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #2d3748;
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #4a5568, #2d3748);
+            color: white;
+            padding: 20px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1em;
+            position: relative;
+        }
+
+        .comparison-table th:first-child {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            width: 200px;
+        }
+
+        .comparison-table th:nth-child(2) {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+        }
+
+        .comparison-table th:nth-child(3) {
+            background: linear-gradient(135deg, #ed8936, #dd6b20);
+        }
+
+        .comparison-table th:nth-child(4) {
+            background: linear-gradient(135deg, #9f7aea, #805ad5);
+        }
+
+        .comparison-table td {
+            padding: 18px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+            transition: all 0.3s ease;
+        }
+
+        .comparison-table tr:hover td {
+            background-color: #f7fafc;
+            transform: scale(1.01);
+        }
+
+        .comparison-table td:first-child {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            font-weight: 600;
+            color: #4a5568;
+            border-right: 3px solid #667eea;
+        }
+
+        .comparison-table td:nth-child(2) {
+            background: linear-gradient(135deg, rgba(72, 187, 120, 0.05), rgba(56, 161, 105, 0.05));
+        }
+
+        .comparison-table td:nth-child(3) {
+            background: linear-gradient(135deg, rgba(237, 137, 54, 0.05), rgba(221, 107, 32, 0.05));
+        }
+
+        .comparison-table td:nth-child(4) {
+            background: linear-gradient(135deg, rgba(159, 122, 234, 0.05), rgba(128, 90, 213, 0.05));
+        }
+
+        .metric-value {
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 1.05em;
+        }
+
+        .unit {
+            color: #718096;
+            font-weight: 400;
+            font-size: 0.9em;
+        }
+
+        .highlight-positive {
+            color: #38a169;
+            font-weight: 600;
+        }
+
+        .highlight-negative {
+            color: #e53e3e;
+            font-weight: 600;
+        }
+
+        .highlight-neutral {
+            color: #d69e2e;
+            font-weight: 600;
+        }
+
+        .sensor-icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            border-radius: 50%;
+        }
+
+        .ultrasonic-icon {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+        }
+
+        .ir-icon {
+            background: linear-gradient(135deg, #ed8936, #dd6b20);
+        }
+
+        .lidar-icon {
+            background: linear-gradient(135deg, #9f7aea, #805ad5);
+        }
+
+        .performance-indicator {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .excellent {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .good {
+            background: #fed7a1;
+            color: #7b341e;
+        }
+
+        .average {
+            background: #feebc8;
+            color: #744210;
+        }
+
+        .legend {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .legend h3 {
+            color: #4a5568;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .comparison-table th,
+            .comparison-table td {
+                padding: 12px 8px;
+                font-size: 0.9em;
+            }
+        }
+
+        .cost-highlight {
+            position: relative;
+        }
+
+        .cost-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #48bb78, #ed8936, #e53e3e);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 Sensor Technology Comparison</h1>
+            <p>Detailed Analysis for Robotics Distance Measurement Applications</p>
+        </div>
+
+        <div class="table-container">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Sensor Characteristic</th>
+                        <th><span class="sensor-icon ultrasonic-icon"></span>Ultrasonic Sensor<br><small>(HC-SR04)</small></th>
+                        <th><span class="sensor-icon ir-icon"></span>IR Sensor<br><small>(Sharp GP2Y0A21YK)</small></th>
+                        <th><span class="sensor-icon lidar-icon"></span>LiDAR<br><small>(RPLiDAR A1M8)</small></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Sensor Type</strong></td>
+                        <td><span class="metric-value">Active ultrasonic</span></td>
+                        <td><span class="metric-value">Active infrared</span></td>
+                        <td><span class="metric-value">Active laser</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sensing Range</strong></td>
+                        <td><span class="metric-value highlight-positive">2 cm - 400 cm</span><span class="performance-indicator excellent">Excellent</span></td>
+                        <td><span class="metric-value highlight-negative">10 cm - 80 cm</span><span class="performance-indicator average">Limited</span></td>
+                        <td><span class="metric-value highlight-positive">15 cm - 1200 cm</span><span class="performance-indicator excellent">Superior</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Accuracy</strong></td>
+                        <td><span class="metric-value highlight-positive">±3 mm</span><span class="performance-indicator excellent">Excellent</span></td>
+                        <td><span class="metric-value highlight-neutral">±1 cm</span><span class="performance-indicator good">Good</span></td>
+                        <td><span class="metric-value highlight-positive">±1.5% of distance</span><span class="performance-indicator excellent">Superior</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Resolution</strong></td>
+                        <td><span class="metric-value">0.3 cm</span></td>
+                        <td><span class="metric-value">0.5 cm</span></td>
+                        <td><span class="metric-value highlight-positive">0.1 cm</span><span class="performance-indicator excellent">Best</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sensitivity</strong></td>
+                        <td><span class="metric-value">58 μs/cm</span></td>
+                        <td><span class="metric-value">0.2 V/cm <span class="unit">(approx.)</span></span></td>
+                        <td><span class="metric-value highlight-positive">High <span class="unit">(angular: 0.9°)</span></span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Response Time</strong></td>
+                        <td><span class="metric-value">30-40 ms</span><span class="performance-indicator good">Good</span></td>
+                        <td><span class="metric-value highlight-positive">16.5 ms</span><span class="performance-indicator excellent">Fast</span></td>
+                        <td><span class="metric-value highlight-positive">0.25 ms <span class="unit">per sample</span></span><span class="performance-indicator excellent">Ultra-fast</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hysteresis</strong></td>
+                        <td><span class="metric-value highlight-positive">Minimal (&lt;1%)</span><span class="performance-indicator excellent">Excellent</span></td>
+                        <td><span class="metric-value highlight-neutral">2-3%</span><span class="performance-indicator average">Moderate</span></td>
+                        <td><span class="metric-value highlight-positive">&lt;0.5%</span><span class="performance-indicator excellent">Superior</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Operating Temperature</strong></td>
+                        <td><span class="metric-value highlight-positive">-15°C to +70°C</span><span class="performance-indicator excellent">Robust</span></td>
+                        <td><span class="metric-value">-10°C to +60°C</span><span class="performance-indicator good">Standard</span></td>
+                        <td><span class="metric-value">0°C to +50°C</span><span class="performance-indicator average">Limited</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Operating Humidity</strong></td>
+                        <td><span class="metric-value highlight-positive">&lt;95% RH</span><span class="performance-indicator excellent">Excellent</span></td>
+                        <td><span class="metric-value">&lt;80% RH</span><span class="performance-indicator good">Good</span></td>
+                        <td><span class="metric-value">&lt;85% RH</span><span class="performance-indicator good">Good</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Power Consumption</strong></td>
+                        <td><span class="metric-value highlight-positive">15 mA</span><span class="performance-indicator excellent">Efficient</span></td>
+                        <td><span class="metric-value">30 mA</span><span class="performance-indicator good">Moderate</span></td>
+                        <td><span class="metric-value highlight-negative">400 mA</span><span class="performance-indicator average">High</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Approximate Cost</strong></td>
+                        <td class="cost-highlight"><span class="metric-value highlight-positive">$2-5 USD</span><span class="performance-indicator excellent">Budget</span></td>
+                        <td class="cost-highlight"><span class="metric-value highlight-neutral">$10-15 USD</span><span class="performance-indicator good">Mid-range</span></td>
+                        <td class="cost-highlight"><span class="metric-value highlight-negative">$100-150 USD</span><span class="performance-indicator average">Premium</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Output Signal</strong></td>
+                        <td><span class="metric-value">Digital pulse (PWM)</span></td>
+                        <td><span class="metric-value">Analog voltage</span></td>
+                        <td><span class="metric-value">Serial data</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Beam Angle</strong></td>
+                        <td><span class="metric-value">15° cone</span></td>
+                        <td><span class="metric-value">6° cone</span></td>
+                        <td><span class="metric-value highlight-positive">360° scanning</span><span class="performance-indicator excellent">Complete</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="legend">
+            <h3>🎯 Performance Indicators</h3>
+            <div class="legend-grid">
+                <div class="legend-item">
+                    <span class="performance-indicator excellent">Excellent</span>
+                    <span style="margin-left: 10px; color: #4a5568;">Outstanding performance for the application</span>
+                </div>
+                <div class="legend-item">
+                    <span class="performance-indicator good">Good</span>
+                    <span style="margin-left: 10px; color: #4a5568;">Adequate performance with minor limitations</span>
+                </div>
+                <div class="legend-item">
+                    <span class="performance-indicator average">Limited</span>
+                    <span style="margin-left: 10px; color: #4a5568;">Below optimal but functional</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; padding: 20px; background: linear-gradient(135deg, rgba(72, 187, 120, 0.1), rgba(56, 161, 105, 0.1)); border-radius: 15px; border-left: 5px solid #48bb78;">
+            <h3 style="color: #22543d; margin-bottom: 15px; font-size: 1.3em;">📊 Key Insights</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                <div style="background: white; padding: 15px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <strong style="color: #48bb78;">🏆 Best Overall Value:</strong><br>
+                    <span style="color: #4a5568;">Ultrasonic Sensor - Optimal balance of performance and cost</span>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <strong style="color: #ed8936;">⚡ Fastest Response:</strong><br>
+                    <span style="color: #4a5568;">LiDAR - Ultra-fast sampling for real-time applications</span>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <strong style="color: #9f7aea;">💰 Most Economical:</strong><br>
+                    <span style="color: #4a5568;">Ultrasonic - Lowest cost with excellent performance</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add subtle animation on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const rows = document.querySelectorAll('tr');
+            rows.forEach((row, index) => {
+                row.style.opacity = '0';
+                row.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    row.style.transition = 'all 0.6s ease';
+                    row.style.opacity = '1';
+                    row.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+        // Add interactive hover effects
+        const tableRows = document.querySelectorAll('.comparison-table tbody tr');
+        tableRows.forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 10px 25px rgba(0,0,0,0.15)';
+                this.style.borderRadius = '10px';
+            });
+            
+            row.addEventListener('mouseleave', function() {
+                this.style.boxShadow = 'none';
+                this.style.borderRadius = '0';
+            });
+        });
+    </script>
+</body>
+</html>
